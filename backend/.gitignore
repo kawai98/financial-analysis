@@ -1,0 +1,75 @@
+# --- Переменные окружения и секреты ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python и виртуальные окружения ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+.virtualenv/
+
+# Кэш линтеров, тестов и тайпчекеров
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# --- Локальные базы данных (на случай тестов на SQLite) ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Логи ---
+*.log
+logs/
+
+# --- Docker / Локальные тома (если проброшены в папку проекта) ---
+postgres_data/
+rabbitmq_data/
+
+# --- macOS (системный мусор Finder) ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Редакторы кода и IDE ---
+# VS Code / Cursor
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# PyCharm / JetBrains
+.idea/
+*.iml
