@@ -1,0 +1,13 @@
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# Переменные окружения (пароли и ключи)
+.env
+.env.local
+
+# Сборки и системные файлы
+dist/
+build/
+.DS_Store
