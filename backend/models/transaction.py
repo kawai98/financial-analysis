@@ -1,10 +1,8 @@
 from datetime import datetime
 from decimal import Decimal
-from sqlite3.dbapi2 import Date
-from typing import TYPE_CHECKING, Optional
-from unicodedata import numeric
+from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String
+from sqlalchemy import DateTime, Integer, String
 from sqlalchemy import Enum as SQLEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
@@ -21,9 +19,7 @@ class Transaction(Base):
     __tablename__ = "transactions"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-    user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
-    )
+    user_id: Mapped[int] = mapped_column(default=0, index=True, nullable=False)
     event_id: Mapped[int] = mapped_column(unique=True, index=True, nullable=False)
     type: Mapped[TransactionType] = mapped_column(
         SQLEnum(TransactionType, name="transaction_type_enum"), nullable=False

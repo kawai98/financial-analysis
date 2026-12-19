@@ -14,15 +14,12 @@ if TYPE_CHECKING:
 class DailyPortfolioStats(Base):
     __tablename__ = "daily_portfolio_stats"
 
-    # Обязательна запятая в конце, чтобы это был кортеж (tuple)
     __table_args__ = (
         UniqueConstraint("user_id", "date", name="uq_user_daily_stats_date"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
-    user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
-    )
+    user_id: Mapped[int] = mapped_column(default=0, index=True, nullable=False)
     date: Mapped[datetime.date] = mapped_column(Date, index=True, nullable=False)
     inflow: Mapped[Decimal] = mapped_column(
         Numeric(18, 8), default=Decimal("0"), nullable=False
